@@ -21,6 +21,17 @@ return [
         'description' => 'Serverbeskrivning',
         'button' => 'Spara',
     ],
+    'timezone' => [
+        'title' => 'Serverns tidszon',
+        'label' => 'Tidszon',
+        'placeholder' => 'Sök efter tidszoner',
+        'default' => 'Standardinställning för panelen',
+        'no-results' => 'Inga tidszoner stämmer överens med din sökning.',
+        'current-time' => 'Aktuell tid',
+        'use-browser' => 'Använd min tidszon (:timezone)',
+        'button' => 'Spara',
+        'saved' => 'Serverns tidszon har uppdaterats. Starta om servern så att dess egen klocka anpassas efter den nya tidszonen.',
+    ],
     'reinstall' => [
         'title' => 'Ominstallera server',
         'confirm-title' => 'Bekräfta ominstallation av server',

@@ -12,6 +12,7 @@ return [
         'invalid_mapping' => 'Pemetaan yang diberikan untuk :port tidak valid dan tidak dapat diproses.',
         'cidr_out_of_range' => 'Notasi CIDR hanya mengizinkan mask antara /25 dan /32.',
         'port_out_of_range' => 'Port dalam alokasi harus lebih besar dari 1024 dan kurang dari atau sama dengan 65535.',
+        'invalid_or_assigned' => 'Satu atau beberapa alokasi yang dipilih tidak berada di node ini atau sudah ditetapkan ke server lain.',
     ],
     'nest' => [
         'delete_has_servers' => 'Nest dengan server aktif yang terhubung tidak dapat dihapus dari Panel.',
@@ -82,6 +83,10 @@ return [
     ],
     'api' => [
         'resource_not_found' => 'Sumber daya yang diminta tidak ada di server ini.',
+    ],
+    'alerts' => [
+        'not_dismissible' => 'Peringatan ini tidak dapat ditutup.',
+        'no_action' => 'Peringatan ini tidak memiliki tombol apa pun.',
     ],
     'social' => [
         'unlink_only_login' => 'Anda tidak dapat memutuskan tautan satu-satunya metode login Anda tanpa menetapkan kata sandi terlebih dahulu.',

@@ -48,7 +48,7 @@ return [
 
     'types' => [
         'standard' => 'قياسي',
-        'discord' => 'Discord',
+        'discord' => 'ديسكورد',
     ],
 
     'groups' => [

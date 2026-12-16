@@ -48,7 +48,7 @@ return [
 
     'types' => [
         'standard' => 'मानक',
-        'discord' => 'Discord',
+        'discord' => 'अनबन',
     ],
 
     'groups' => [

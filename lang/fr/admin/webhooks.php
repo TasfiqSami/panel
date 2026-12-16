@@ -71,7 +71,7 @@ return [
         'node' => 'Noeud',
         'location' => 'Emplacement',
         'nest' => 'Nid',
-        'egg' => 'Egg',
+        'egg' => 'Œuf',
         'mount' => 'Support',
         'database_host' => 'Hôte de base de données',
         'database' => 'Base de données',

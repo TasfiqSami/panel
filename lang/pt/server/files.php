@@ -3,6 +3,8 @@
 return [
     'title' => 'Gerenciador de Arquivos',
     'unsaved-changes' => 'Você tem alterações não salvas. Sair deste arquivo e descartá-las?',
+    'pteroignore-deprecated' => '.pteroignore está obsoleto e será removido em uma atualização futura. Use .ignore em seu lugar.',
+    'ignore-file-description' => 'Os arquivos e diretórios listados aqui serão excluídos dos backups. Curingas (*) são compatíveis. Você pode cancelar uma regra anterior adicionando um ponto de exclamação (!) no início.',
     'new-file' => 'Novo Arquivo',
     'empty' => 'Este diretório parece estar vazio.',
     'no-results' => 'Nenhum arquivo corresponde à sua pesquisa.',
@@ -37,6 +39,7 @@ return [
     ],
     'new-location' => 'Nova localização:',
     'cancel-uploads' => 'Cancelar envios',
+    'cancel-upload' => 'Cancelar envio de {{name}}',
     'close' => 'Fechar',
     'upload' => 'Fazer upload',
     'upload-files' => 'Carregar arquivos',
@@ -65,6 +68,9 @@ return [
         'url-invalid' => 'Insira um URL válido.',
     ],
     'search' => [
+        'truncated' => 'Apenas os primeiros 250 resultados são exibidos. Refine sua pesquisa para encontrar mais arquivos.',
+        'refine' => 'Refinar pesquisa',
+        'incomplete' => 'Pesquisa incompleta. Não foi possível pesquisar alguns diretórios. Tente novamente.',
         'placeholder' => 'Pesquisar arquivos...',
         'button' => 'Procurar',
         'clear' => 'Limpar pesquisa',
@@ -92,7 +98,7 @@ return [
         'delete-message-files' => 'arquivos',
         'delete-message-end' => '? Esta é uma ação permanente e os arquivos não podem ser recuperados.',
     ],
-    'archive-as' => 'Archive as {{format}}',
+    'archive-as' => 'Arquivar como {{format}}',
     'move-modal' => [
         'title-single' => 'Mover "{{name}}"',
         'title-multiple' => 'Mover {{count}} itens',

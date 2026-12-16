@@ -99,11 +99,13 @@ return [
     'file-name-description' => 'Enter the name that this file should be saved as.',
     'copyright' => '&copy; :year Reviactyl™ Software',
     'server-status' => 'Server Status',
+    'status-unavailable' => 'Unavailable',
     'loading-server-status' => 'Loading server status...',
     'no-description' => 'No description provided.',
     'resource-usage' => 'Resource Usage',
     'server-not-found' => 'Server not found.',
     'copied-value-to-clipboard' => 'Copied ":text" to clipboard.',
     'copied-to-clipboard' => 'Copied text to clipboard.',
+    'copy-failed' => 'Unable to copy to clipboard. Try again or select and copy the text manually.',
     'copied' => 'Copied!',
 ];

@@ -71,7 +71,7 @@ return [
         'node' => '节点',
         'location' => '区域',
         'nest' => '预设',
-        'egg' => 'Egg',
+        'egg' => '鸡蛋',
         'mount' => '挂载',
         'database_host' => '数据库主机',
         'database' => '数据库',

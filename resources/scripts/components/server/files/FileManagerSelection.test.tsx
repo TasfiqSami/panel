@@ -65,6 +65,9 @@ vi.mock('@/reviactyl/elements/dialog', () => ({
 }));
 vi.mock('./RecycleBin', () => ({ default: () => null, RecycleBinRow: () => null }));
 vi.mock('@/extensions/ExtensionSlot', () => ({ ExtensionSlot: () => null }));
+vi.mock('./RecursiveFileRow', () => ({
+    default: ({ file }: { file: { fullPath: string } }) => <div>{file.fullPath}</div>,
+}));
 vi.mock('./FileObjectRow', () => ({
     default: ({ file }: { file: FileObject }) => <SelectFileCheckbox name={file.name} />,
 }));
@@ -120,6 +123,13 @@ const click = async (element: HTMLElement) => {
     await act(async () => element.click());
 };
 const action = (label: string) => container.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)!;
+const expectColumnHeaders = (visible: boolean) => {
+    for (const name of ['name', 'size', 'date']) {
+        const button = queryByRole(container, 'button', { name });
+        if (visible) expect(button).not.toBeNull();
+        else expect(button).toBeNull();
+    }
+};
 
 describe('file sort indicators and order', () => {
     it.each([
@@ -323,14 +333,6 @@ const setSearch = async (value: string) => {
     });
     await act(async () => vi.advanceTimersByTime(300));
 };
-const expectColumnHeaders = (visible: boolean) => {
-    for (const name of ['name', 'size', 'date']) {
-        const button = queryByRole(container, 'button', { name });
-        if (visible) expect(button).not.toBeNull();
-        else expect(button).toBeNull();
-    }
-};
-
 describe('file column headers', () => {
     it('omits List column headers in Grid while retaining selection and bulk actions', async () => {
         mocks.grid = true;
@@ -373,4 +375,126 @@ describe('file column headers', () => {
             expect(rows()).toHaveLength(3);
         },
     );
+});
+
+describe('incomplete recursive file searches', () => {
+    it.each([249, 250, 251])('distinguishes complete and truncated searches with %s matches', async (count) => {
+        mocks.load.mockResolvedValue(entries(count));
+        await render();
+        vi.useFakeTimers();
+        await setSearch('file-');
+
+        expect(container.textContent?.includes('search.truncated')).toBe(count > 250);
+        expect(container.textContent).not.toContain('search.incomplete');
+        expect(container.textContent).toContain('/file-000.txt');
+        expect(container.textContent).toContain(`/file-${Math.min(count, 250) - 1}.txt`);
+        expect(container.textContent).not.toContain('/file-250.txt');
+
+        if (count > 250) {
+            await click(getByRole(container, 'button', { name: 'search.refine' }));
+            const input = getByRole<HTMLInputElement>(container, 'textbox', { name: 'search.placeholder' });
+            expect(document.activeElement).toBe(input);
+            expect(input.selectionStart).toBe(0);
+            expect(input.selectionEnd).toBe(input.value.length);
+            await setSearch('file-250');
+            expect(container.textContent).toContain('/file-250.txt');
+            expect(queryByRole(container, 'status')).toBeNull();
+        }
+        await setSearch('');
+        expect(queryByRole(container, 'status')).toBeNull();
+    });
+
+    it.each([false, true])('checks descendants after exactly 250 matches (extra match: %s)', async (extra) => {
+        mocks.load.mockImplementation(async (_uuid, directory) =>
+            directory === '/'
+                ? [...entries(250), { name: 'nested', isFile: false }]
+                : [{ name: extra ? 'file-extra.txt' : 'other.txt', isFile: true }],
+        );
+        await render();
+        vi.useFakeTimers();
+        await setSearch('file-');
+        expect(mocks.load).toHaveBeenCalledWith('uuid', '/nested', expect.any(AbortSignal));
+        expect(container.textContent?.includes('search.truncated')).toBe(extra);
+        expect(container.textContent).toContain('/file-249.txt');
+    });
+
+    it('preserves independent failure and truncation warnings with successful matches', async () => {
+        mocks.load.mockImplementation(async (_uuid, directory) => {
+            if (directory === '/')
+                return [
+                    { name: 'blocked', isFile: false },
+                    { name: 'accessible', isFile: false },
+                ];
+            if (directory === '/blocked') throw new Error('Directory unavailable');
+            return entries(251);
+        });
+        await render();
+        vi.useFakeTimers();
+        await setSearch('file-');
+        expect(container.textContent).toContain('search.incomplete');
+        expect(container.textContent).toContain('search.truncated');
+        expect(container.textContent).toContain('/accessible/file-249.txt');
+        expect(container.textContent).not.toContain('/accessible/file-250.txt');
+
+        await setSearch('file-250');
+        expect(container.textContent).toContain('/accessible/file-250.txt');
+        expect(container.textContent).toContain('search.incomplete');
+        expect(container.textContent).not.toContain('search.truncated');
+        mocks.load.mockResolvedValue(entries(251));
+        await setSearch('file-');
+        expect(container.textContent).toContain('search.truncated');
+        expect(container.textContent).not.toContain('search.incomplete');
+    });
+
+    it.each([false, true])(
+        'shows failed listings without losing successful matches (has match: %s)',
+        async (hasMatch) => {
+            mocks.load.mockImplementation(async (_uuid, directory) => {
+                if (directory === '/')
+                    return [
+                        { name: 'blocked', isFile: false },
+                        { name: 'accessible', isFile: false },
+                    ];
+                if (directory === '/blocked') throw new Error('Directory unavailable');
+                return hasMatch ? [{ name: 'match.txt', isFile: true }] : [];
+            });
+            await render();
+            vi.useFakeTimers();
+            await setSearch('match');
+
+            expect(getByRole(container, 'status').textContent).toContain('search.incomplete');
+            expect(container.textContent).not.toContain('no-results');
+            expect(container.textContent?.includes('/accessible/match.txt')).toBe(hasMatch);
+            expect(mocks.load).toHaveBeenCalledWith('uuid', '/accessible', expect.any(AbortSignal));
+
+            mocks.load.mockResolvedValue([]);
+            await setSearch('another');
+            expect(queryByRole(container, 'status')).toBeNull();
+            expect(container.textContent).toContain('no-results');
+            await setSearch('');
+            expect(queryByRole(container, 'status')).toBeNull();
+        },
+    );
+
+    it('reports a failed root listing and clears the warning when search is cleared', async () => {
+        mocks.load.mockRejectedValue(new Error('Root unavailable'));
+        await render();
+        vi.useFakeTimers();
+        await setSearch('match');
+        expect(getByRole(container, 'status').textContent).toContain('search.incomplete');
+        expect(container.textContent).not.toContain('no-results');
+        await setSearch('');
+        expect(queryByRole(container, 'status')).toBeNull();
+    });
+
+    it('does not display errors from a cancelled search', async () => {
+        let fail!: (reason: Error) => void;
+        mocks.load.mockReturnValueOnce(new Promise((_resolve, reject) => (fail = reject)));
+        await render();
+        vi.useFakeTimers();
+        await setSearch('match');
+        await setSearch('');
+        await act(async () => fail(new Error('Cancelled listing')));
+        expect(queryByRole(container, 'status')).toBeNull();
+    });
 });

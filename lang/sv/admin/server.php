@@ -138,7 +138,7 @@ return [
                 'helper' => 'Om det valda Egget har ett installationsskript kopplat till sig, kommer skriptet att köras under installationen om inte detta är markerat.',
             ],
             'image' => [
-                'label' => 'Docker Image',
+                'label' => 'Docker-bild',
                 'helper' => 'Välj en bild från rullgardinsmenyn eller ange en anpassad bild nedan.',
             ],
             'custom_image' => [
@@ -355,7 +355,7 @@ return [
             'allocation_management' => 'Tilldelningshantering',
             'startup_command_modification' => 'Modifiering av startkommando',
             'service_configuration' => 'Servicekonfiguration',
-            'docker_image_configuration' => 'Docker Image Configuration',
+            'docker_image_configuration' => 'Konfiguration av Docker-avbildning',
             'service_variables' => 'Servicevariabler',
             'reinstall_server' => 'Installera om servern',
             'install_status' => 'Installationsstatus',
@@ -390,17 +390,17 @@ return [
                 'helper' => 'En kort beskrivning av denna server.',
             ],
             'server_uuid' => [
-                'label' => 'Server UUID',
+                'label' => 'Serverns UUID',
             ],
             'server_uuid_short' => [
                 'label' => 'Server UUID (kort)',
             ],
             'external_identifier' => [
                 'label' => 'Extern identifierare',
-                'helper' => 'Lämna tomt för att inte tilldela en extern identifierare. Det externa ID:t ska vara unikt för denna server.',
+                'helper' => 'Leave empty to not assign an external identifier. The external ID should be unique to this server.',
             ],
             'game_port' => [
-                'label' => 'Game Port',
+                'label' => 'Spelport',
                 'helper' => 'Standardanslutningsadressen som kommer att användas för den här spelservern.',
             ],
             'additional_ports' => [

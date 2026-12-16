@@ -28,9 +28,9 @@ return [
         'customization' => 'Anpassning',
         'language' => 'Panel språk',
         'editor' => 'Föredragen filredigerare',
-        'archive-format' => 'Default Archive Format',
-        'archive-format-description' => 'Used for file archives and new backups across your servers.',
-        'theme-toggle' => 'Theme Toggle',
+        'archive-format' => 'Standardformat för arkiv',
+        'archive-format-description' => 'Används för filarkiv och nya säkerhetskopior på dina servrar.',
+        'theme-toggle' => 'Växla tema',
         'theme-light' => 'Ljust',
         'theme-dark' => 'Mörkt',
         'theme-system' => 'System',
@@ -39,7 +39,7 @@ return [
         'loading' => 'Laddar',
         'social' => [
             'title' => 'Sociala inloggningar',
-            'date_format' => 'MMM dd, yyyy',
+            'date_format' => 'MMM d, yyyy',
             'unlink' => [
                 'title' => 'Koppla bort konto',
                 'confirm' => 'Är du säker på att du vill koppla bort ditt :provider-konto? Du kommer inte längre att kunna använda det för att logga in.',

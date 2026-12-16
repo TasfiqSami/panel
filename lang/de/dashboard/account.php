@@ -28,9 +28,9 @@ return [
         'customization' => 'Anpassung',
         'language' => 'Panel-Sprache',
         'editor' => 'Bevorzugter Dateieditor',
-        'archive-format' => 'Default Archive Format',
-        'archive-format-description' => 'Used for file archives and new backups across your servers.',
-        'theme-toggle' => 'Theme Toggle',
+        'archive-format' => 'Standard-Archivformat',
+        'archive-format-description' => 'Wird für Dateiarchive und neue Backups auf Ihren Servern verwendet.',
+        'theme-toggle' => 'Thema umschalten',
         'theme-light' => 'Hell',
         'theme-dark' => 'Dunkel',
         'theme-system' => 'System',
@@ -39,7 +39,7 @@ return [
         'loading' => 'Laden...',
         'social' => [
             'title' => 'Verknüpfte Konten',
-            'date_format' => 'do MMM, yyyy',
+            'date_format' => 'MMM d, yyyy',
             'unlink' => [
                 'title' => 'Verknüpfung trennen',
                 'confirm' => 'Sind Sie sicher, dass Sie ihren :provider Account trennen möchten? Sie können sich in Zukunft nicht mehr damit anmelden.',

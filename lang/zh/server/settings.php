@@ -21,6 +21,17 @@ return [
         'description' => '服务器描述',
         'button' => '保存',
     ],
+    'timezone' => [
+        'title' => '服务器时区',
+        'label' => '时区',
+        'placeholder' => '搜索时区',
+        'default' => '面板默认设置',
+        'no-results' => '没有与您的搜索条件匹配的时区。',
+        'current-time' => '当前时间',
+        'use-browser' => '使用我的时区 (:timezone)',
+        'button' => '保存',
+        'saved' => '服务器时区已更新。请重启服务器，使其内部时钟同步到新时区。',
+    ],
     'reinstall' => [
         'title' => '重新安装服务器',
         'confirm-title' => '确认服务器重新安装',

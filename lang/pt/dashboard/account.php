@@ -28,9 +28,9 @@ return [
         'customization' => 'Personalização',
         'language' => 'Idioma do Painel',
         'editor' => 'Editor de arquivo preferido',
-        'archive-format' => 'Default Archive Format',
-        'archive-format-description' => 'Used for file archives and new backups across your servers.',
-        'theme-toggle' => 'Theme Toggle',
+        'archive-format' => 'Formato padrão de arquivo',
+        'archive-format-description' => 'Utilizado para arquivar arquivos e realizar novos backups em todos os seus servidores.',
+        'theme-toggle' => 'Alternar tema',
         'theme-light' => 'Claro',
         'theme-dark' => 'Escuro',
         'theme-system' => 'Sistema',
@@ -39,7 +39,7 @@ return [
         'loading' => 'Carregando...',
         'social' => [
             'title' => 'Logins sociais',
-            'date_format' => 'do MMM, yyyy',
+            'date_format' => 'MMM d, yyyy',
             'unlink' => [
                 'title' => 'Desvincular conta',
                 'confirm' => 'Tem certeza de que deseja desvincular sua conta :provider? Você não poderá mais usá-la para fazer login.',

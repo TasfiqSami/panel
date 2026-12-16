@@ -3,6 +3,8 @@
 return [
     'title' => '文件管理器',
     'unsaved-changes' => '您有未保存的更改。要离开此文件并放弃更改吗？',
+    'pteroignore-deprecated' => '.pteroignore 已弃用，并将在未来的更新中移除。请改用 .ignore。',
+    'ignore-file-description' => '此处列出的文件和目录将从备份中排除。支持通配符（*）；在规则前添加感叹号（!）即可取消之前的规则。',
     'new-file' => '新文件',
     'empty' => '此目录似乎为空。',
     'no-results' => '没有与您的搜索匹配的文件。',
@@ -37,6 +39,7 @@ return [
     ],
     'new-location' => '新地点：',
     'cancel-uploads' => '取消上传',
+    'cancel-upload' => '取消上传 {{name}}',
     'close' => '关闭',
     'upload' => '上传',
     'upload-files' => '上传文件',
@@ -65,6 +68,9 @@ return [
         'url-invalid' => '请输入有效的网址。',
     ],
     'search' => [
+        'truncated' => '仅显示前 250 个匹配结果。请缩小搜索范围以查找更多文件。',
+        'refine' => '缩小搜索范围',
+        'incomplete' => '搜索未完成。无法搜索部分目录。请重试。',
         'placeholder' => '搜索文件...',
         'button' => '搜索',
         'clear' => '清除搜索',
@@ -92,7 +98,7 @@ return [
         'delete-message-files' => '文件',
         'delete-message-end' => '？这是永久性操作，文件无法恢复。',
     ],
-    'archive-as' => 'Archive as {{format}}',
+    'archive-as' => '存档为 {{format}}',
     'move-modal' => [
         'title-single' => '移动“{{name}}”',
         'title-multiple' => '移动 {{count}} 个项目',

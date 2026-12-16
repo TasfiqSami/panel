@@ -32,7 +32,7 @@ return [
     ],
     'user' => [
         'user' => [
-            'create' => '已创建新用户：email',
+            'create' => '已创建新用户：:email',
         ],
         'account' => [
             'email-changed' => '邮箱已从 :old 更改为 :new',
@@ -143,6 +143,7 @@ return [
             'rename' => '将服务器名称从 :old 重命名为 :new',
             'description' => '将服务器描述从 :old 更改为 :new',
             'category' => '更改了服务器类别',
+            'timezone' => '将服务器时区从 :old 更改为 :new',
         ],
         'startup' => [
             'edit' => '将 :variable 变量从 ":old" 更改为 ":new"',

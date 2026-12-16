@@ -32,7 +32,7 @@ return [
     ],
     'user' => [
         'user' => [
-            'create' => 'تم إنشاء مستخدم جديد: البريد الإلكتروني',
+            'create' => 'تم إنشاء مستخدم جديد: :email',
         ],
         'account' => [
             'email-changed' => 'تم تغيير البريد الإلكتروني من :old إلى :new',
@@ -93,7 +93,7 @@ return [
             'recycle_one' => 'نقل إلى سلة المحذوفات · :directory:files.0',
             'recycle_other' => 'نقل إلى سلة المحذوفات · :count · :directory',
             'restore' => 'استعادة · :id',
-            'compress_one' => 'تم ضغط :directory:file',
+            'compress_one' => 'تم ضغط :directory:files.0',
             'compress_other' => 'تم ضغط :count ملف في :directory',
             'read' => 'تم عرض محتويات :file',
             'copy' => 'تم إنشاء نسخة من :file',
@@ -143,6 +143,7 @@ return [
             'rename' => 'تمت إعادة تسمية الخادم من :old إلى :new',
             'description' => 'تم تغيير وصف الخادم من :old إلى :new',
             'category' => 'تم تغيير فئة الخادم',
+            'timezone' => 'تم تغيير المنطقة الزمنية للخادم من :old إلى :new',
         ],
         'startup' => [
             'edit' => 'تم تغيير المتغير :variable من `:old` إلى `:new`',

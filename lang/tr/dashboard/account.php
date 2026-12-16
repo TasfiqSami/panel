@@ -28,9 +28,9 @@ return [
         'customization' => 'Özelleştirme',
         'language' => 'Panel Dili',
         'editor' => 'Tercih Edilen Dosya Düzenleyici',
-        'archive-format' => 'Default Archive Format',
-        'archive-format-description' => 'Used for file archives and new backups across your servers.',
-        'theme-toggle' => 'Theme Toggle',
+        'archive-format' => 'Varsayılan Arşiv Biçimi',
+        'archive-format-description' => 'Sunucularınızda dosya arşivleri ve yeni yedeklemeler için kullanılır.',
+        'theme-toggle' => 'Tema Açma/Kapama',
         'theme-light' => 'Açık',
         'theme-dark' => 'Koyu',
         'theme-system' => 'Sistem',
@@ -39,7 +39,7 @@ return [
         'loading' => 'Yükleniyor...',
         'social' => [
             'title' => 'Sosyal Girişler',
-            'date_format' => 'd MMMM yyyy',
+            'date_format' => 'MMM d, yyyy',
             'unlink' => [
                 'title' => 'Hesap Bağlantısını Kes',
                 'confirm' => ':provider hesabınızın bağlantısını kesmek istediğinizden emin misiniz? Artık oturum açmak için kullanamayacaksınız.',

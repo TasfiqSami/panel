@@ -21,6 +21,17 @@ return [
         'description' => 'Mô tả máy chủ',
         'button' => 'Cứu',
     ],
+    'timezone' => [
+        'title' => 'Múi giờ máy chủ',
+        'label' => 'Múi giờ',
+        'placeholder' => 'Tìm kiếm múi giờ',
+        'default' => 'Cài đặt mặc định của bảng điều khiển',
+        'no-results' => 'Không có múi giờ nào khớp với tìm kiếm của bạn.',
+        'current-time' => 'Giờ hiện tại',
+        'use-browser' => 'Sử dụng múi giờ của tôi (:timezone)',
+        'button' => 'Lưu',
+        'saved' => 'Múi giờ của máy chủ đã được cập nhật. Hãy khởi động lại máy chủ để đồng hồ hệ thống của máy chủ đồng bộ với múi giờ mới.',
+    ],
     'reinstall' => [
         'title' => 'Cài đặt lại máy chủ',
         'confirm-title' => 'Xác nhận cài đặt lại máy chủ',

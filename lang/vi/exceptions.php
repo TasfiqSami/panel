@@ -12,6 +12,7 @@ return [
         'invalid_mapping' => 'Ánh xạ được cung cấp cho :port không hợp lệ và không thể xử lý được.',
         'cidr_out_of_range' => 'Ký hiệu CIDR chỉ cho phép mặt nạ nằm trong khoảng từ/25 đến/32.',
         'port_out_of_range' => 'Các cổng trong phân bổ phải lớn hơn 1024 và nhỏ hơn hoặc bằng 65535.',
+        'invalid_or_assigned' => 'Một hoặc nhiều phân bổ đã chọn không thuộc nút này hoặc đã được gán cho máy chủ khác.',
     ],
     'nest' => [
         'delete_has_servers' => 'Không thể xóa Nest có máy chủ đang hoạt động được gắn vào nó khỏi Bảng điều khiển.',
@@ -82,6 +83,10 @@ return [
     ],
     'api' => [
         'resource_not_found' => 'Tài nguyên được yêu cầu không tồn tại trên máy chủ này.',
+    ],
+    'alerts' => [
+        'not_dismissible' => 'Không thể tắt cảnh báo này.',
+        'no_action' => 'Cảnh báo này không có nút nào cả.',
     ],
     'social' => [
         'unlink_only_login' => 'Bạn không thể hủy liên kết phương thức đăng nhập duy nhất của mình nếu không đặt mật khẩu trước.',

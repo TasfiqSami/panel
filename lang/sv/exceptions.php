@@ -12,6 +12,7 @@ return [
         'invalid_mapping' => 'Mappningen som tillhandahölls för :port var ogiltig och kunde inte bearbetas.',
         'cidr_out_of_range' => 'CIDR-notation tillåter endast masker mellan /25 och /32.',
         'port_out_of_range' => 'Portar i en allokering måste vara större än 1024 och mindre än eller lika med 65535.',
+        'invalid_or_assigned' => 'En eller flera valda allokeringar tillhör inte den här noden eller är redan tilldelade en annan server.',
     ],
     'nest' => [
         'delete_has_servers' => 'Ett Näste med aktiva servrar kopplade kan inte tas bort från Panelen.',
@@ -51,7 +52,7 @@ return [
         'file_not_found' => 'Den begärda filen finns inte i den här förhandsvisningen.',
         'file_too_large' => 'Den här filen är för stor för att kunna visas i förhandsgranskningen.',
         'state_too_large' => 'Denna förhandsvisning har nått sin lagringsgräns.',
-        'unsafe_pull_url' => 'Endast säkra HTTPS-URL:er kan hämtas till förhandsvisningen.',
+        'unsafe_pull_url' => 'Only safe HTTPS URLs can be pulled into the preview.',
         'action_unavailable' => 'Den här åtgärden är inte tillgänglig under förhandsgranskning av underanvändare.',
         'database_limit' => 'Den här servern har nått sin databasgräns.',
         'database_host_unavailable' => 'Det finns ingen databasvärd tillgänglig för den här servern.',
@@ -82,6 +83,10 @@ return [
     ],
     'api' => [
         'resource_not_found' => 'Den begärda resursen existerar inte på denna server.',
+    ],
+    'alerts' => [
+        'not_dismissible' => 'Denna varning kan inte stängas av.',
+        'no_action' => 'Den här varningen har inga knappar.',
     ],
     'social' => [
         'unlink_only_login' => 'Du kan inte koppla bort din enda inloggningsmetod utan att först ange ett lösenord.',

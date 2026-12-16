@@ -21,6 +21,17 @@ return [
         'description' => 'Sunucu Açıklaması',
         'button' => 'Kaydet',
     ],
+    'timezone' => [
+        'title' => 'Sunucu Saat Dilimi',
+        'label' => 'Saat dilimi',
+        'placeholder' => 'Zaman dilimlerini ara',
+        'default' => 'Panel varsayılan ayarı',
+        'no-results' => 'Aramanızla eşleşen zaman dilimi bulunamadı.',
+        'current-time' => 'Şu anki saat',
+        'use-browser' => 'Zaman dilimimi kullan (:timezone)',
+        'button' => 'Kaydet',
+        'saved' => 'Sunucunun saat dilimi güncellendi. Sunucunun kendi saatinin bu ayara uyum sağlaması için sunucuyu yeniden başlatın.',
+    ],
     'reinstall' => [
         'title' => 'Sunucuyu Yeniden Kur',
         'confirm-title' => 'Sunucu yeniden kurulumunu onayla',

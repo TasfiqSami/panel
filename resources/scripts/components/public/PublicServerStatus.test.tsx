@@ -22,6 +22,8 @@ const response = (status: string, cpu = 0, memory = 0, disk = 0, name = 'First s
         name,
         description: 'Server description',
         status,
+        is_suspended: false,
+        is_installing: false,
         utilization: { cpu_absolute: cpu, memory_bytes: memory, disk_bytes: disk },
     },
 });
@@ -53,6 +55,47 @@ describe('public server status refresh', () => {
     const refresh = async () => {
         await act(async () => vi.advanceTimersByTime(10000));
     };
+
+    it.each([
+        { is_suspended: false, is_installing: true, expected: 'dashboard/index:server.installing' },
+        { is_suspended: true, is_installing: false, expected: 'dashboard/index:server.suspended' },
+        { is_suspended: true, is_installing: true, expected: 'dashboard/index:server.suspended' },
+    ])('displays administrative flags before offline ($expected)', async ({ expected, ...flags }) => {
+        vi.mocked(axios.get).mockResolvedValue({ data: { ...response('offline').data, ...flags } });
+        await render();
+        expect(container.textContent).toContain(expected);
+        expect(container.textContent).not.toContain('offline');
+        expect(container.querySelector('h1 > div')?.getAttribute('style')).toContain('#f59e0b');
+    });
+
+    it('refreshes from installing to suspended, running, and confirmed offline', async () => {
+        vi.mocked(axios.get)
+            .mockResolvedValueOnce({
+                data: { ...response('offline').data, is_suspended: false, is_installing: true },
+            })
+            .mockResolvedValueOnce({
+                data: { ...response('offline').data, is_suspended: true, is_installing: true },
+            })
+            .mockResolvedValueOnce({
+                data: { ...response('running', 12.34).data, is_suspended: false, is_installing: false },
+            })
+            .mockResolvedValueOnce({
+                data: { ...response('offline').data, is_suspended: false, is_installing: false },
+            });
+        await render();
+        expect(container.textContent).toContain('dashboard/index:server.installing');
+        await refresh();
+        expect(container.textContent).toContain('dashboard/index:server.suspended');
+        expect(container.textContent).not.toContain('dashboard/index:server.installing');
+        await refresh();
+        expect(container.textContent).toContain('running');
+        expect(container.textContent).toContain('12.34%');
+        expect(container.querySelector('h1 > div')?.getAttribute('style')).toContain('#10b981');
+        await refresh();
+        expect(container.textContent).toContain('offline');
+        expect(container.textContent).not.toContain('dashboard/index:server.suspended');
+        expect(container.querySelector('h1 > div')?.getAttribute('style')).toContain('#ef4444');
+    });
 
     it('updates an open page from offline to running, refreshes usage, and returns to offline', async () => {
         vi.mocked(axios.get)
@@ -90,6 +133,34 @@ describe('public server status refresh', () => {
         expect(container.textContent).not.toContain('loading-server-status');
         await act(async () => resolve(response('running')));
         expect(container.textContent).toContain('running');
+    });
+
+    it('replaces measured usage with unavailable and restores confirmed offline usage on recovery', async () => {
+        vi.mocked(axios.get)
+            .mockResolvedValueOnce(response('running', 12.34, 1048576, 2097152))
+            .mockResolvedValueOnce({
+                data: {
+                    name: 'First server',
+                    description: 'Server description',
+                    status: 'unavailable',
+                    utilization: null,
+                },
+            })
+            .mockResolvedValueOnce(response('offline'));
+        await render();
+        expect(container.textContent).toContain('12.34%');
+        await refresh();
+        expect(container.textContent).toContain('status-unavailable');
+        expect(container.textContent).not.toContain('offline');
+        expect(container.textContent).not.toContain('resource-usage');
+        expect(container.textContent).not.toContain('12.34%');
+        expect(container.textContent).not.toContain('0.00%');
+        expect(container.textContent).toContain('First server');
+        await refresh();
+        expect(container.textContent).toContain('offline');
+        expect(container.textContent).toContain('resource-usage');
+        expect(container.textContent).toContain('0.00%');
+        expect(container.textContent).not.toContain('status-unavailable');
     });
 
     it.each([true, false])('recovers after a failed request (initial: %s)', async (initial) => {

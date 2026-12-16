@@ -21,6 +21,17 @@ return [
         'description' => 'Deskripsi Server',
         'button' => 'Simpan',
     ],
+    'timezone' => [
+        'title' => 'Zona Waktu Server',
+        'label' => 'Zona waktu',
+        'placeholder' => 'Cari zona waktu',
+        'default' => 'Panel default',
+        'no-results' => 'Tidak ada zona waktu yang sesuai dengan pencarian Anda.',
+        'current-time' => 'Waktu saat ini',
+        'use-browser' => 'Gunakan zona waktu saya (:timezone)',
+        'button' => 'Simpan',
+        'saved' => 'Zona waktu server telah diperbarui. Mulai ulang server agar jam internalnya mengikuti zona waktu tersebut.',
+    ],
     'reinstall' => [
         'title' => 'Instal Ulang Server',
         'confirm-title' => 'Konfirmasi instal ulang server',

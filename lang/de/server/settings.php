@@ -21,6 +21,17 @@ return [
         'description' => 'Serverbeschreibung',
         'button' => 'Speichern',
     ],
+    'timezone' => [
+        'title' => 'Zeitzone des Servers',
+        'label' => 'Zeitzone',
+        'placeholder' => 'Zeitzonen suchen',
+        'default' => 'Standard-Panel',
+        'no-results' => 'Es wurden keine Zeitzonen gefunden, die Ihrer Suche entsprechen.',
+        'current-time' => 'Aktuelle Uhrzeit',
+        'use-browser' => 'Meine Zeitzone verwenden (:timezone)',
+        'button' => 'Speichern',
+        'saved' => 'Die Zeitzone des Servers wurde aktualisiert. Starten Sie den Server neu, damit seine interne Uhr der neuen Zeitzone folgt.',
+    ],
     'reinstall' => [
         'title' => 'Server neu installieren',
         'confirm-title' => 'Server-Neuinstallation bestätigen',

@@ -21,6 +21,17 @@ return [
         'description' => 'Descripción del servidor',
         'button' => 'Guardar',
     ],
+    'timezone' => [
+        'title' => 'Zona horaria del servidor',
+        'label' => 'Zona horaria',
+        'placeholder' => 'Buscar zonas horarias',
+        'default' => 'Configuración predeterminada del panel',
+        'no-results' => 'No hay zonas horarias que coincidan con tu búsqueda.',
+        'current-time' => 'Hora actual',
+        'use-browser' => 'Utilizar mi zona horaria (:timezone)',
+        'button' => 'Guardar',
+        'saved' => 'Se ha actualizado la zona horaria del servidor. Reinicia el servidor para que su propio reloj se sincronice con ella.',
+    ],
     'reinstall' => [
         'title' => 'Reinstalar servidor',
         'confirm-title' => 'Confirmar reinstalación del servidor',

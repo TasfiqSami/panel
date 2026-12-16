@@ -43,7 +43,7 @@ type Entry = {
     entry_id?: string;
     relative_path?: string;
 };
-type Listing = { data: Entry[]; size: number };
+type Listing = { data: Entry[]; size: number | null };
 
 export function RecycleBinRow({ grid, onOpen }: { grid: boolean; files: FileObject[]; onOpen: () => void }) {
     const { t } = useTranslation('server/recycle');
@@ -78,7 +78,7 @@ export function RecycleBinRow({ grid, onOpen }: { grid: boolean; files: FileObje
                 </span>
                 <span className={grid ? 'w-full truncate text-center' : 'flex-1 truncate'}>{t('title')}</span>
                 <span className={grid ? 'mt-2 text-xs text-gray-400' : 'w-1/6 text-end me-4'}>
-                    {data ? bytesToString(data.size) : '—'}
+                    {data && data.size !== null ? bytesToString(data.size) : '—'}
                 </span>
                 {!grid && (
                     <span className='w-1/5 text-end me-4 hidden md:block'>
@@ -380,6 +380,16 @@ export default function RecycleBin() {
         setBusy(true);
         setFailure('');
         try {
+            const destinations = new Set<string>();
+            const duplicates = new Set<string>();
+            for (const entry of entries) {
+                if (destinations.has(entry.original_path)) duplicates.add(entry.original_path);
+                destinations.add(entry.original_path);
+            }
+            if (duplicates.size) {
+                setFailure(`${t('duplicate-path-warning')} ${[...duplicates].join(', ')}`);
+                return;
+            }
             const conflicts: string[] = [];
             for (const entry of entries) {
                 const response = await http.post(`${url}/restore`, { ...payload(entry), preview: true });

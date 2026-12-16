@@ -18,7 +18,9 @@ interface ServerStatus {
     name: string;
     description: string;
     status: string;
-    utilization?: Utilization;
+    is_suspended: boolean;
+    is_installing: boolean;
+    utilization?: Utilization | null;
 }
 
 const StatusIndicator = ({ status }: { status: string }) => (
@@ -32,11 +34,16 @@ const StatusIndicator = ({ status }: { status: string }) => (
 
 export default () => {
     const { id } = useParams<{ id: string }>();
-    const { t } = useTranslation('strings');
+    const { t } = useTranslation(['strings', 'dashboard/index']);
     const [status, setStatus] = useState<ServerStatus | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const { clearFlashes } = useStoreActions((actions) => actions.flashes);
+    const displayStatus = status?.is_suspended
+        ? 'suspended'
+        : status?.is_installing
+          ? 'installing'
+          : (status?.status ?? 'offline');
 
     useEffect(() => {
         const controller = new AbortController();
@@ -93,7 +100,7 @@ export default () => {
                     <ContentBox className='relative overflow-hidden'>
                         <div className='p-6'>
                             <h1 className='text-3xl font-bold mb-2 flex items-center'>
-                                <StatusIndicator status={status.status} />
+                                <StatusIndicator status={displayStatus} />
                                 <span className='min-w-0 [overflow-wrap:anywhere]'>{status.name}</span>
                             </h1>
 
@@ -107,7 +114,13 @@ export default () => {
                                         {t('status')}
                                     </h3>
 
-                                    <p className='text-2xl font-bold capitalize'>{status.status}</p>
+                                    <p className='text-2xl font-bold capitalize'>
+                                        {displayStatus === 'suspended' || displayStatus === 'installing'
+                                            ? t(`dashboard/index:server.${displayStatus}`)
+                                            : displayStatus === 'unavailable'
+                                              ? t('status-unavailable')
+                                              : displayStatus}
+                                    </p>
                                 </div>
                             </div>
 

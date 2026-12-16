@@ -32,7 +32,7 @@ return [
     ],
     'user' => [
         'user' => [
-            'create' => 'Skapade en ny användare: e-postadress',
+            'create' => 'Skapade en ny användare: :email',
         ],
         'account' => [
             'email-changed' => 'Ändrade e-post från :old till :new',
@@ -93,7 +93,7 @@ return [
             'recycle_one' => 'Flytta till papperskorgen · :directory:files.0',
             'recycle_other' => 'Flytta till papperskorgen · :count · :directory',
             'restore' => 'Återställ · :id',
-            'compress_one' => 'Komprimerad :directory:file',
+            'compress_one' => 'Komprimerad :directory:files.0',
             'compress_other' => 'Komprimerade :count-filer i :directory',
             'read' => 'Visade innehållet i :file',
             'copy' => 'Skapade en kopia av :file',
@@ -143,6 +143,7 @@ return [
             'rename' => 'Döpte om servern från :old till :new',
             'description' => 'Ändrade serverbeskrivningen från :old till :new',
             'category' => 'Ändrad serverkategori',
+            'timezone' => 'Ändrade serverns tidszon från :old till :new',
         ],
         'startup' => [
             'edit' => 'Ändrade variabeln :variable från ":old" till ":new"',

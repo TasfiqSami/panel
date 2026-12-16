@@ -21,6 +21,17 @@ return [
         'description' => 'Description du serveur',
         'button' => 'Sauvegarder',
     ],
+    'timezone' => [
+        'title' => 'Fuseau horaire du serveur',
+        'label' => 'Fuseau horaire',
+        'placeholder' => 'Rechercher des fuseaux horaires',
+        'default' => 'Paramètres par défaut du panneau',
+        'no-results' => 'Aucun fuseau horaire ne correspond à votre recherche.',
+        'current-time' => 'Heure actuelle',
+        'use-browser' => 'Utiliser mon fuseau horaire (:timezone)',
+        'button' => 'Enregistrer',
+        'saved' => 'Le fuseau horaire du serveur a été mis à jour. Redémarrez le serveur pour que son horloge interne s\'aligne sur ce nouveau fuseau horaire.',
+    ],
     'reinstall' => [
         'title' => 'Réinstaller le serveur',
         'confirm-title' => 'Confirmer la réinstallation du serveur',

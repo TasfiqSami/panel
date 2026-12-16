@@ -3,6 +3,8 @@
 return [
     'title' => 'File Manager',
     'unsaved-changes' => 'You have unsaved changes. Leave this file and discard them?',
+    'pteroignore-deprecated' => '.pteroignore is deprecated and will be removed in a future update. Use .ignore instead.',
+    'ignore-file-description' => 'Files and directories listed here will be excluded from backups. Wildcards (*) are supported, and you can negate a prior rule by prefixing it with an exclamation point (!).',
     'new-file' => 'New File',
     'empty' => 'This directory seems to be empty.',
     'no-results' => 'No files matched your search.',
@@ -37,6 +39,7 @@ return [
     ],
     'new-location' => 'New location:',
     'cancel-uploads' => 'Cancel Uploads',
+    'cancel-upload' => 'Cancel upload of {{name}}',
     'close' => 'Close',
     'upload' => 'Upload',
     'upload-files' => 'Upload Files',
@@ -65,6 +68,9 @@ return [
         'url-invalid' => 'Please enter a valid URL.',
     ],
     'search' => [
+        'truncated' => 'Showing only the first 250 matches. Narrow your search to find more files.',
+        'refine' => 'Refine search',
+        'incomplete' => 'Search incomplete. Some directories could not be searched. Try again.',
         'placeholder' => 'Search files...',
         'button' => 'Search',
         'clear' => 'Clear search',

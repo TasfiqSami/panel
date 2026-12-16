@@ -21,6 +21,17 @@ return [
         'description' => 'Descrição do Servidor',
         'button' => 'Salvar',
     ],
+    'timezone' => [
+        'title' => 'Fuso horário do servidor',
+        'label' => 'Fuso horário',
+        'placeholder' => 'Pesquisar fusos horários',
+        'default' => 'Configuração padrão do painel',
+        'no-results' => 'Nenhum fuso horário corresponde à sua pesquisa.',
+        'current-time' => 'Hora atual',
+        'use-browser' => 'Usar meu fuso horário (:timezone)',
+        'button' => 'Salvar',
+        'saved' => 'O fuso horário do servidor foi atualizado. Reinicie o servidor para que seu próprio relógio se sincronize com ele.',
+    ],
     'reinstall' => [
         'title' => 'Reinstalar Servidor',
         'confirm-title' => 'Confirmar reinstalação do servidor',

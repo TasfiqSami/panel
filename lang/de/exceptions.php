@@ -12,6 +12,7 @@ return [
         'invalid_mapping' => 'Die für :port angegebene Zuordnung war ungültig und konnte nicht verarbeitet werden.',
         'cidr_out_of_range' => 'Die CIDR-Notation erlaubt nur Masken zwischen /25 und /32.',
         'port_out_of_range' => 'Ports in einer Zuweisung müssen größer als 1024 und kleiner oder gleich 65535 sein.',
+        'invalid_or_assigned' => 'Mindestens eine der ausgewählten Zuweisungen gehört nicht zu diesem Node oder ist bereits einem anderen Server zugewiesen.',
     ],
     'nest' => [
         'delete_has_servers' => 'Ein Nest mit aktiven Servern kann nicht über das Panel gelöscht werden.',
@@ -82,6 +83,10 @@ return [
     ],
     'api' => [
         'resource_not_found' => 'Die angeforderte Ressource existiert auf diesem Server nicht.',
+    ],
+    'alerts' => [
+        'not_dismissible' => 'Diese Warnmeldung kann nicht geschlossen werden.',
+        'no_action' => 'Diese Benachrichtigung enthält keine Schaltflächen.',
     ],
     'social' => [
         'unlink_only_login' => 'Du kannst deine einzige Login-Möglichkeit nicht entfernen, ohne zuerst ein Passwort zu setzen.',

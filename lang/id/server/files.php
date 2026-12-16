@@ -3,6 +3,8 @@
 return [
     'title' => 'Pengelola File',
     'unsaved-changes' => 'Ada perubahan yang belum disimpan. Tinggalkan file ini dan buang perubahan tersebut?',
+    'pteroignore-deprecated' => '.pteroignore sudah usang dan akan dihapus pada pembaruan mendatang. Gunakan .ignore sebagai gantinya.',
+    'ignore-file-description' => 'File dan direktori yang tercantum di sini akan dikecualikan dari cadangan. Wildcard (*) didukung. Anda dapat membatalkan aturan sebelumnya dengan menambahkan tanda seru (!) di awalnya.',
     'new-file' => 'File Baru',
     'empty' => 'Direktori ini tampaknya kosong.',
     'no-results' => 'Tidak ada file yang cocok dengan pencarian Anda.',
@@ -37,6 +39,7 @@ return [
     ],
     'new-location' => 'Lokasi baru:',
     'cancel-uploads' => 'Batalkan Pengunggahan',
+    'cancel-upload' => 'Batalkan unggahan {{name}}',
     'close' => 'Tutup',
     'upload' => 'Unggah',
     'upload-files' => 'Unggah Berkas',
@@ -65,6 +68,9 @@ return [
         'url-invalid' => 'Silakan masukkan URL yang valid.',
     ],
     'search' => [
+        'truncated' => 'Hanya 250 hasil pertama yang ditampilkan. Persempit pencarian untuk menemukan lebih banyak file.',
+        'refine' => 'Persempit pencarian',
+        'incomplete' => 'Pencarian belum lengkap. Beberapa direktori tidak dapat ditelusuri. Coba lagi.',
         'placeholder' => 'Cari file...',
         'button' => 'Mencari',
         'clear' => 'Hapus pencarian',
@@ -92,7 +98,7 @@ return [
         'delete-message-files' => 'file',
         'delete-message-end' => '? Ini adalah tindakan permanen dan file tidak dapat dipulihkan.',
     ],
-    'archive-as' => 'Archive as {{format}}',
+    'archive-as' => 'Simpan sebagai {{format}}',
     'move-modal' => [
         'title-single' => 'Pindahkan "{{name}}"',
         'title-multiple' => 'Pindahkan {{count}} item',

@@ -12,6 +12,7 @@ return [
         'invalid_mapping' => 'El mapeo proporcionado para :port era inválido y no pudo ser procesado.',
         'cidr_out_of_range' => 'La notación CIDR solo permite máscaras entre /25 y /32.',
         'port_out_of_range' => 'Los puertos en una asignación deben ser mayores que 1024 y menores o iguales a 65535.',
+        'invalid_or_assigned' => 'Una o más de las asignaciones seleccionadas no pertenecen a este nodo o ya están asignadas a otro servidor.',
     ],
     'nest' => [
         'delete_has_servers' => 'Un Nido con servidores activos adjuntos no puede ser eliminado del Panel.',
@@ -82,6 +83,10 @@ return [
     ],
     'api' => [
         'resource_not_found' => 'El recurso solicitado no existe en este servidor.',
+    ],
+    'alerts' => [
+        'not_dismissible' => 'Esta alerta no se puede ignorar.',
+        'no_action' => 'Esta alerta no tiene ningún botón.',
     ],
     'social' => [
         'unlink_only_login' => 'No puede desvincular su único método de inicio de sesión sin establecer primero una contraseña.',
